@@ -36,7 +36,7 @@ a { color: var(--accent); }
 
 .brand { color: var(--text); font-weight: 700; text-decoration: none; letter-spacing: 0.04em; }
 
-nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; }
 nav a { text-decoration: none; }
 nav a:hover, nav a:focus-visible { color: var(--accent-strong); }
 
@@ -52,6 +52,8 @@ h1 span { color: var(--accent-strong); }
 h2 { font-size: clamp(2rem, 5vw, 4rem); }
 
 .hero-copy { max-width: 36rem; margin: 1.5rem 0 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.25rem); }
+.primary-link { display: inline-flex; margin-top: 1.5rem; padding: 0.7rem 1rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
+.primary-link:hover, .primary-link:focus-visible { background: rgba(155, 215, 255, 0.12); }
 
 .content-section {
   margin: 2rem 0;
@@ -62,13 +64,25 @@ h2 { font-size: clamp(2rem, 5vw, 4rem); }
 }
 
 .empty-profile, .games-preview > p:not(.eyebrow) { color: var(--muted); }
-.game-placeholder { display: grid; place-items: center; min-height: 9rem; margin-top: 1.5rem; border: 1px dashed var(--line); border-radius: 1rem; color: var(--muted); }
+.game-shell { margin-top: 1.5rem; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: rgba(3, 7, 24, 0.72); }
+.game-toolbar, .game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.game-toolbar { justify-content: space-between; color: var(--muted); }
+.game-toolbar strong { color: var(--text); }
+#game-status { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.12em; }
+#game-canvas { display: block; width: 100%; height: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 0.75rem; background: #05091a; }
+button { border: 1px solid var(--line); border-radius: 999px; padding: 0.6rem 0.9rem; color: var(--text); background: rgba(155, 215, 255, 0.1); cursor: pointer; font: inherit; }
+button:hover, button:focus-visible { border-color: var(--accent); background: rgba(155, 215, 255, 0.2); }
+.touch-controls { display: grid; justify-items: center; gap: 0.35rem; margin: 1rem 0; }
+.touch-controls div { display: flex; gap: 0.35rem; }
+.touch-controls button { min-width: 3rem; min-height: 2.7rem; }
+.game-help { margin: 0; color: var(--muted); font-size: 0.85rem; }
 .site-footer { max-width: 72rem; margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 3rem); color: var(--muted); }
 
 @media (max-width: 560px) {
   .site-header { align-items: flex-start; flex-direction: column; }
   nav { gap: 0.75rem; }
   .hero { min-height: 58vh; padding: 3rem 0; }
+  .game-actions button { flex: 1 1 40%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
