@@ -56,6 +56,11 @@ button:hover, button:focus-visible { border-color: var(--pastel-blue); backgroun
 @media (max-width: 480px) { nav { gap: 0.7rem; } .game-actions button { flex: 1 1 40%; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 0.01ms !important; } }
 
+/* Step 9D: keep the desktop game station compact while preserving mobile controls */
+.game-shell { width: 60%; margin-inline: auto; }
+@media (max-width: 760px) { .game-shell { width: 80%; } }
+@media (max-width: 480px) { .game-shell { width: 100%; } }
+
 /* Step 9C responsive readability and game fit overrides */
 .hero .eyebrow { font-size: clamp(1rem, 2.2vw, 1.35rem); letter-spacing: 0.1em; }
 .console-heading { font-size: 0.86rem; letter-spacing: 0.12em; }
